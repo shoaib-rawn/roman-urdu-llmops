@@ -7,7 +7,7 @@ REVIEW_DIR = Path("data/review")
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 REVIEW_DIR.mkdir(parents=True, exist_ok=True)
 
-SAMPLES_PER_LABEL = 80
+SAMPLES_PER_LABEL = 40
 SEED = 42
 
 # 1. Download
