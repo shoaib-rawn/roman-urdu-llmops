@@ -8,6 +8,17 @@ API serving, Docker, CI evaluation gates, deployment and monitoring.
 
 Python · Groq (OpenAI-compatible API) · MLflow · FastAPI · Next.js · Docker · GitHub Actions
 
+## Dataset
+
+Source: Roman Urdu Data Set (Sharf, 2018), UCI Machine Learning Repository,
+via Hugging Face `community-datasets/roman_urdu` (~20k sentences from e-commerce
+reviews, Facebook and Twitter).
+
+Evaluation set: 240 candidates (80 per class) were manually reviewed against
+written guidelines (`data/review/GUIDELINES.md`). X labels were corrected and
+Y rows dropped. The result was balanced and split into dev (70%) and test (30%).
+Raw data is not committed; run `scripts/01_prepare_data.py` to download it.
+
 ## Setup
 
 1. `py -3.11 -m venv .venv` and activate it

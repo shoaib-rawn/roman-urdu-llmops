@@ -10,3 +10,6 @@ __pycache__/
 mlruns/
 mlartifacts/
 *.db
+# Raw data (dobara download ho sakta hai)
+data/raw/*
+!data/raw/.gitkeep
