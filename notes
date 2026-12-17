@@ -1,0 +1,82 @@
+Day 1 mein kya seekha
+Virtual environment: har project ki libraries alag rakhna.
+requirements.txt: setup ko dobara banane layak banana (reproducibility).
+Secrets management: .env, .env.example aur .gitignore se keys ko bachana.
+Git/GitHub: commits (save points), push, aur git status se commit se pehle check karna.
+Project structure: src, prompts, experiments, tests, har cheez ki apni jagah.
+OpenAI-compatible API: sirf base_url badal kar Groq chalana.
+Fail fast: setup ki galti shuru mein hi saaf message ke saath pakar lena.
+10 interview questions (Day 1)
+
+Interview English mein hoga, is liye jawab bhi English mein practice karo.
+
+1. Why do you use a virtual environment?
+   To isolate each project's dependencies, so upgrading a library in one project doesn't break another.
+
+2. What is requirements.txt and why does it matter?
+   It lists the project's dependencies, so anyone can recreate the same environment with pip install -r requirements.txt. That's the base of reproducibility.
+
+3. Why should you pin library versions?
+   A new library version can change behavior or break the code. Pinning (e.g. mlflow==3.x.x) makes sure the code runs the same everywhere, including Docker and CI.
+
+4. How do you manage API keys in a project?
+   Keys stay in a local .env file that is git-ignored, and the code reads them from environment variables. Keys are never hardcoded in the code. In production I'd use the hosting platform's environment variables or a secrets manager.
+
+5. What would you do if you accidentally pushed an API key to GitHub?
+   First revoke and regenerate the key immediately, because deleting the file doesn't remove it from Git history. Then remove it from history and fix .gitignore.
+
+6. What do you put in .gitignore for an LLM project?
+   Secrets (.env), the virtual environment, cache files like **pycache**, and local experiment data like MLflow's database and artifacts.
+
+7. What is the purpose of .env.example?
+   It documents which environment variables the project needs, without exposing real values. A new developer copies it to .env and adds their own keys.
+
+8. Why structure the project into src, prompts, experiments and tests?
+   Separation of concerns: the core logic, prompts, experiments and tests are kept apart. That makes the code easier to test, reuse, review and deploy, unlike one big script or notebook.
+
+9. What does "fail fast" mean?
+   Check critical config (like the API key) at startup and stop with a clear error if it's missing, instead of failing later with a confusing error deep in the code.
+
+10. What is an OpenAI-compatible API, and why does it matter?
+    It's a provider (like Groq) that accepts the same request format as OpenAI, so you can switch providers by changing only base_url, the key and the model name. This avoids vendor lock-in and makes it easy to compare models on cost and quality.
+
+Day 2 mein kya seekha
+Ground truth: sahi jawabon ki list, jis se model check hota hai.
+Balanced data: taake har baar ek hi jawab dene wala model achha na lage.
+Label noise: public data ke labels galat bhi hote hain, is liye human review zaroori hai.
+Dev/test split: dev par tuning, aur test sirf aakhir mein ek dafa.
+Data leakage: few-shot examples eval set se nahi lene.
+Circularity: LLM ke banaye labels se LLM ko check karna dhoka hai. Tumne ye khud bhi dekha.
+Reproducible pipeline: source file theek karo aur script dobara chalao, output file haath se mat badlo.
+Fail fast validation: thanks/soory wali galti script ne khud pakar li.
+10 interview questions (Day 2)
+
+1. What is a ground truth (golden) dataset, and why does it matter?
+   It's a set of inputs with known correct answers, used to measure the model. If the answer key is wrong, every metric and every decision based on it is wrong too.
+
+2. Why should an evaluation set be balanced?
+   On imbalanced data accuracy is misleading. If 80% of reviews are positive, a model that always says "positive" gets 80%. With balanced classes that model would get about 33%, so the real weakness shows.
+
+3. How do you handle label noise in public datasets?
+   I don't trust the labels blindly. I sample from each class, manually review them against written guidelines, then correct or drop the bad rows. I also remove duplicate texts that appear with conflicting labels.
+
+4. You're not training a model, so why split into dev and test?
+   I tune prompts on the dev set. If I tuned on the test set, the prompt would overfit to those exact examples and the final score would be inflated. The test set is used once at the end to estimate performance on unseen data.
+
+5. What is data leakage in LLM evaluation?
+   When evaluation examples end up in the prompt, for example as few-shot examples. The model has effectively seen the answers, so the score goes up without the model getting better. I keep few-shot examples in a separate pool from the eval set.
+
+6. Why not use LLM-generated labels as ground truth?
+   It's circular: you end up measuring how much two LLMs agree, not whether they're correct, and their shared mistakes count as correct. LLM labels can speed up annotation, but a human needs to verify them, especially for the test set.
+
+7. What are annotation guidelines and why write them?
+   Written rules for how to label each case, like sarcasm counting as negative. They make labels consistent across people and over time, and they make edge-case decisions explicit and reviewable.
+
+8. How did you make your data pipeline reproducible?
+   Everything runs through numbered scripts with fixed random seeds. Raw data isn't committed; it's re-downloaded by the script. If a label is wrong, I fix the source review file and rerun the pipeline instead of editing the output by hand.
+
+9. Your test set has only 31 examples. What's the implication?
+   High variance: each mistake moves accuracy by about 3 points, so small differences between prompts may just be noise. I'd report that limitation, avoid over-interpreting small gaps, and grow the test set over time.
+
+10. How would you build an eval set for a new LLM feature with no labeled data?
+    Collect realistic inputs (real user data if possible), write labeling guidelines, and have humans label a small, balanced set. I'd deliberately include hard cases like sarcasm and code-mixed text, then keep adding real failures from production to the set.

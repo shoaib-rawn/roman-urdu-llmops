@@ -26,6 +26,16 @@ Raw data is not committed; run `scripts/01_prepare_data.py` to download it.
 3. Copy `.env.example` to `.env` and add your API key
 4. `python experiments/check_setup.py`
 
+## Run an evaluation
+
+```
+mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db --default-artifact-root ./mlartifacts
+python -m experiments.run_eval --limit 3   # smoke test
+python -m experiments.run_eval             # full dev set, all prompts
+```
+
+Each run logs the model, prompt hash, data hash, metrics and per-row predictions to MLflow.
+
 ## Status
 
 Work in progress — Day 1 of 15

@@ -1,0 +1,2 @@
+Classify the sentiment of the given Roman Urdu text.
+Return only one word: positive, negative or neutral.

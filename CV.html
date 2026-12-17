@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shoaib Hassan - CV (Analyst)</title>
+<style>
+  @page { size: A4; margin: 13mm 14mm; }
+  body { font-family: Arial, Helvetica, sans-serif; color: #222; font-size: 10.4pt; line-height: 1.38;
+         max-width: 800px; margin: 24px auto; padding: 0 20px; }
+  @media print { body { margin: 0; padding: 0; max-width: none; } }
+  h1 { font-size: 24pt; font-weight: 400; letter-spacing: 1px; margin: 0; }
+  .title { color: #2b579a; font-size: 12pt; margin: 3px 0 6px; }
+  .contact { font-size: 9.6pt; color: #333; }
+  a { color: #2b579a; text-decoration: none; }
+  h2 { font-size: 10.5pt; font-weight: 400; letter-spacing: 1.2px; color: #2b3a55; text-transform: uppercase;
+       border-bottom: 1px solid #c9d1dc; padding-bottom: 3px; margin: 14px 0 6px; }
+  p { margin: 0; }
+  table.skills { border-collapse: collapse; width: 100%; }
+  table.skills td { vertical-align: top; padding: 2px 0; }
+  table.skills td.cat { width: 26%; color: #2b579a; padding-right: 10px; }
+  .item { margin-top: 8px; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; gap: 12px; }
+  .item-title { color: #2b579a; }
+  .item-sub { color: #444; }
+  .date { color: #444; white-space: nowrap; font-size: 9.8pt; }
+  ul { margin: 3px 0 2px 18px; padding: 0; }
+  li { margin-bottom: 2px; }
+  .links { font-size: 9.4pt; color: #555; margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<h1>SHOAIB HASSAN</h1>
+<div class="title">Data Analyst &amp; Software Developer | Data Validation, Reporting, AI for Document Research</div>
+<div class="contact">
+  I-8, Islamabad, Pakistan | +92 346 7201683 | shoaibhassan533q@gmail.com<br>
+  <a href="https://linkedin.com/in/shoaib-hassan-056357245">linkedin.com/in/shoaib-hassan-056357245</a> |
+  <a href="https://github.com/shoaib-rawn">github.com/shoaib-rawn</a>
+</div>
+
+<h2>Profile</h2>
+<p>Computer Science graduate (BS, 2024) with over a year of full-time software and data work, plus internships.
+Collects, cleans and validates data from PDFs, spreadsheets and databases; analyses it with Python and SQL; and
+presents findings in charts, dashboards, fact sheets and PDF/Excel reports. Built AI tools that search documents and
+answer with page citations, and a customer service assistant used in English and Roman Urdu. Careful with sources
+and confidential data, with a strong interest in digital government and public service delivery.</p>
+<!-- CHECK: keep the last line only if the interest in digital government is genuine -->
+
+<h2>Core Skills</h2>
+<table class="skills">
+  <tr><td class="cat">Research &amp; Evidence</td>
+      <td>Desk research, fact-checking and source verification, data quality assessment, citing sources,
+          technical documentation and report writing</td></tr>
+  <tr><td class="cat">Data Collection &amp; Cleaning</td>
+      <td>Data cleaning and validation, PDF and document text extraction (pdfplumber, regex), duplicate and
+          conflict detection, dataset curation and labelling guidelines</td></tr>
+  <tr><td class="cat">Analysis &amp; Visualisation</td>
+      <td>Python (pandas, NumPy), SQL (joins, aggregation, window functions), PostgreSQL, Excel and Google Sheets,
+          KPI design, charts and dashboards, trend analysis, moving-average forecasting, z-score anomaly detection</td></tr>
+  <!-- CHECK: keep "Excel and Google Sheets" only if you can do pivot tables, XLOOKUP and charts -->
+  <tr><td class="cat">Reporting</td>
+      <td>Fact sheets, automated and scheduled reports, exception reporting, export to PDF, Excel and CSV</td></tr>
+  <tr><td class="cat">AI for Research</td>
+      <td>LLMs (Gemini, Groq), document summarisation, document Q&amp;A with citations (RAG), semantic and hybrid
+          search, LLM evaluation and experiment tracking (MLflow)</td></tr>
+  <tr><td class="cat">Digital Services &amp; Governance</td>
+      <td>Web applications (React, Next.js, FastAPI, Node.js), REST APIs, role-based access control, secure handling
+          of secrets and confidential data, Git version control</td></tr>
+  <tr><td class="cat">Languages</td>
+      <td>English (professional writing), Urdu (native)</td></tr>
+</table>
+
+<h2>Selected Projects</h2>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">NFOS Smart Shop Assistant</span>
+         <span class="item-sub">| AI Service for a Local Store (client project)</span></div>
+    <div class="date">Dec 2026 – Present</div>
+  </div>
+  <ul>
+    <li>Building a customer service assistant for Nature's Fresh Organic Store, Islamabad, so customers get prices,
+        stock, exact bills and receipts in English or Roman Urdu.</li>
+    <li>Converted the store's 10-page PDF rate list into a validated catalogue of 180+ products (pdfplumber, regex)
+        and automatically flagged conflicting prices within the source document.</li>
+    <li>Marked delivery rules as "sample" until the owner confirmed them, so unverified information never reached customers.</li>
+    <li>Every price and total comes from verified data computed in Python; a code check blocks any rupee amount not
+        found in the source data. Evaluated answers on fixed test cases with automatic pass/fail checks (9 of 9 passed).</li>
+  </ul>
+  <div class="links">Live demo: <a href="https://nfos-shop-isb.streamlit.app">nfos-shop-isb.streamlit.app</a> |
+    Source: <a href="https://github.com/shoaib-rawn/nfos-shop-assistant">github.com/shoaib-rawn/nfos-shop-assistant</a></div>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">Roman Urdu Review Sentiment</span>
+         <span class="item-sub">| Evaluation Dataset and LLM Benchmarking (in progress)</span></div>
+    <div class="date">Dec 2026 – Present</div>
+  </div>
+  <ul>
+    <li>Sourced a public research dataset (UCI Roman Urdu Data Set, about 20,000 sentences) and built a reproducible
+        pipeline that removes duplicates and sentences with conflicting labels.</li>
+    <li>Curated a balanced evaluation set of 102 reviews (34 per class), split into development and test sets, with
+        written labelling guidelines.</li>
+    <li>Tracking experiments in MLflow to compare prompts and models on accuracy, speed and token cost.</li>
+  </ul>
+  <!-- CHECK: guidelines file exists? labels verified by you? MLflow comparison run on this dataset? Add the GitHub link. -->
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">LedgerLite</span>
+         <span class="item-sub">| Accounting and Reporting Workspace</span></div>
+  </div>
+  <ul>
+    <li>Built a KPI and revenue trend dashboard with filters, drill-downs, moving-average forecasting and z-score
+        anomaly flags, using SQL aggregation in PostgreSQL.</li>
+    <li>Automated a weekly overdue-invoice exception report with an AI-written summary and export to PDF and Excel.</li>
+    <li>Added CSV import with preview, validation and duplicate checks before any data is saved.</li>
+    <li>Organisation-scoped data access with role-based permissions; built with Next.js, FastAPI and PostgreSQL.</li>
+  </ul>
+  <div class="links">Live demo: <a href="https://ledgerlite-business-demo.vercel.app">ledgerlite-business-demo.vercel.app</a> |
+    Source: <a href="https://github.com/shoaib-rawn/Full-stack-next-fastapi">github.com/shoaib-rawn/Full-stack-next-fastapi</a></div>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">NotionPK</span>
+         <span class="item-sub">| AI Document Workspace and KPI Reporting</span></div>
+  </div>
+  <ul>
+    <li>Extracted text from PDF, DOCX and TXT files and built document Q&amp;A that answers with retrieved excerpts and page citations.</li>
+    <li>Built a KPI dashboard (count, total, average, minimum, maximum) from source-checked document values, with
+        drill-downs to the source and downloadable PDF reports.</li>
+  </ul>
+  <div class="links">Live demo: <a href="https://notionpk.vercel.app">notionpk.vercel.app</a> |
+    Source: <a href="https://github.com/shoaib-rawn/Full-stack-ai-journey-pseb-bootcamp">github.com/shoaib-rawn/Full-stack-ai-journey-pseb-bootcamp</a></div>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">PyBuddy</span>
+         <span class="item-sub">| Document Search Assistant with Citations</span></div>
+  </div>
+  <ul>
+    <li>Indexed PDF and CSV files for search by keyword and meaning (hybrid search with reranking), with source
+        citations and a relevance threshold that answers "not found" instead of guessing.</li>
+  </ul>
+  <div class="links">Live demo: <a href="https://pybuddy-rag.streamlit.app">pybuddy-rag.streamlit.app</a></div>
+</div>
+
+<h2>Experience</h2>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">Node.js Backend Developer</span> <span class="item-sub">| Logic Powered Solutions</span></div>
+    <div class="date">Jan 2026 – Present</div>
+  </div>
+  <ul>
+    <li>Write SQL queries for data retrieval, aggregation and validation, and verify results before release.</li>
+    <li>Build REST APIs, PostgreSQL data models and authorisation rules that control who can access which records.</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">Junior Full-Stack Developer</span> <span class="item-sub">| Coblack Solutions</span></div>
+    <div class="date">Sep 2025 – Jan 2026</div>
+  </div>
+  <ul>
+    <li>Built job-search and application workflows with Next.js and PostgreSQL, with JWT authentication and versioned
+        database migrations (Knex.js).</li>
+  </ul>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">Node.js Intern</span> <span class="item-sub">| PSEB Internship, hosted by Ahamson</span></div>
+    <div class="date">Feb 2025 – Jul 2025</div>
+  </div>
+</div>
+
+<div class="item">
+  <div class="item-head">
+    <div><span class="item-title">MERN Stack Developer Intern</span> <span class="item-sub">| Autonomy Solutions</span></div>
+    <div class="date">Jun 2024 – Oct 2024</div>
+  </div>
+</div>
+
+<h2>Education &amp; Certifications</h2>
+
+<div class="item-head">
+  <div><span class="item-title">BS Computer Science</span> <span class="item-sub">| University of Sargodha</span></div>
+  <div class="date">2024</div>
+</div>
+<!-- CHECK: if you had a final-year project or thesis, add one line here; the job counts it as experience -->
+<div class="item-head">
+  <div><span class="item-title">Full Stack AI Engineer</span> <span class="item-sub">| NAVTTC, conducted at NASTP Alpha</span></div>
+  <div class="date">Sep 2025 – Dec 2025</div>
+</div>
+<div class="item-head">
+  <div><span class="item-title">MERN Stack Development</span> <span class="item-sub">| Udemy</span></div>
+  <div class="date">Mar 2024 – Aug 2025</div>
+</div>
+
+</body>
+</html>
